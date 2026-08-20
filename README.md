@@ -7,7 +7,7 @@ A sophisticated, full-stack portfolio management platform designed specifically 
 ## 🌟 Core Features
 
 - **Comprehensive Portfolio Tracking**  
-  Add, edit, and manage multiple Ugandan Government Treasury Bonds (including 2Y, 5Y, 10Y, 15Y, and 20Y notes). Instantly calculate purchase premiums, discounts, and weighted average coupon rates.
+  Add, edit, and manage multiple Ugandan Government Treasury Bonds (including 15, 20Y, and 25Y notes). Instantly calculate purchase premiums, discounts, and weighted average coupon rates.
   
 - **Dynamic Ugandan Tax Logic**  
   Accurately adheres to the official Ugandan tax policy for government debt:
