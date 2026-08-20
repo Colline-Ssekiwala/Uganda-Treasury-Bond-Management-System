@@ -1,0 +1,137 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Authenticated user profile.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "The UID of the user."
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address of the user."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name of the user."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp."
+        }
+      },
+      "required": [
+        "uid"
+      ]
+    },
+    "Bond": {
+      "title": "Bond",
+      "description": "Defines a single Ugandan treasury bond asset held in a portfolio.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier of the bond."
+        },
+        "userId": {
+          "type": "string",
+          "description": "The UID of the owning user."
+        },
+        "name": {
+          "type": "string",
+          "description": "Human-readable security name or description."
+        },
+        "isin": {
+          "type": "string",
+          "description": "ISIN identifier registered on Bank of Uganda."
+        },
+        "faceValue": {
+          "type": "number",
+          "description": "Face Value Amount in UGX."
+        },
+        "couponRate": {
+          "type": "number",
+          "description": "Annual coupon rate in percentage."
+        },
+        "issueDate": {
+          "type": "string",
+          "description": "Date of initial purchase or issuance in YYYY-MM-DD format."
+        },
+        "maturityDate": {
+          "type": "string",
+          "description": "Maturity anniversary in YYYY-MM-DD format."
+        },
+        "purchasePricePercent": {
+          "type": "number",
+          "description": "Acquisition price as percentage of Par value."
+        },
+        "purchaseCost": {
+          "type": "number",
+          "description": "Net Ugandan Shillings invested to acquire the bond."
+        },
+        "whtRate": {
+          "type": "number",
+          "description": "Enforced Withholding Tax scale percentage (usually 10% or 20%)."
+        },
+        "couponFrequency": {
+          "type": "number",
+          "description": "Annual number of coupon payments (defaults to 2)."
+        },
+        "tradedYield": {
+          "type": "number",
+          "description": "The transacted yield to maturity percentage."
+        },
+        "broker": {
+          "type": "string",
+          "description": "The settlement bank or broker name."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Personal notes, certificating references or remarks."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "name",
+        "faceValue",
+        "couponRate",
+        "issueDate",
+        "maturityDate",
+        "purchasePricePercent",
+        "purchaseCost",
+        "whtRate",
+        "couponFrequency",
+        "tradedYield"
+      ]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "Root user profile document."
+    },
+    "users/{userId}/bonds/{bondId}": {
+      "schema": "Bond",
+      "description": "Personal bond inventory subcollection secured under corresponding user authentication identifiers."
+    }
+  }
+}

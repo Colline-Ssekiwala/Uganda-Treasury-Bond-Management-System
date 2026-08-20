@@ -1,0 +1,74 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // 1. Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Global Helpers
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // 3. Document-Specific Validation Helpers (Blueprint/Schema Checks)
+    function isValidUser(user) {
+      return user.uid is string && user.uid == request.auth.uid &&
+             (!('email' in user) || user.email == null || user.email is string) &&
+             (!('displayName' in user) || user.displayName == null || user.displayName is string) &&
+             (!('photoURL' in user) || user.photoURL == null || user.photoURL is string);
+    }
+
+    function isValidBond(bond) {
+      return bond.id is string && bond.id.size() <= 128 &&
+             bond.userId is string && bond.userId == request.auth.uid &&
+             bond.name is string && bond.name.size() <= 128 &&
+             (!('isin' in bond) || bond.isin == null || (bond.isin is string && bond.isin.size() <= 64)) &&
+             bond.faceValue is number && bond.faceValue >= 0 &&
+             bond.couponRate is number && bond.couponRate >= 0 && bond.couponRate <= 100 &&
+             bond.issueDate is string && bond.issueDate.size() >= 8 && bond.issueDate.size() <= 32 &&
+             bond.maturityDate is string && bond.maturityDate.size() >= 8 && bond.maturityDate.size() <= 32 &&
+             bond.purchasePricePercent is number && bond.purchasePricePercent >= 0 && bond.purchasePricePercent <= 500 &&
+             bond.purchaseCost is number && bond.purchaseCost >= 0 &&
+             (!('whtRate' in bond) || bond.whtRate == null || (bond.whtRate is number && bond.whtRate >= 0 && bond.whtRate <= 100)) &&
+             (!('couponFrequency' in bond) || bond.couponFrequency == null || (bond.couponFrequency is number && bond.couponFrequency >= 1 && bond.couponFrequency <= 12)) &&
+             (!('tradedYield' in bond) || bond.tradedYield == null || (bond.tradedYield is number && bond.tradedYield >= 0 && bond.tradedYield <= 100)) &&
+             (!('broker' in bond) || bond.broker == null || (bond.broker is string && bond.broker.size() <= 256)) &&
+             (!('notes' in bond) || bond.notes == null || (bond.notes is string && bond.notes.size() <= 2000));
+    }
+
+    // 4. Secure Users Profile collection
+    match /users/{userId} {
+      allow read: if isSignedIn() && userId == request.auth.uid;
+      
+      allow create, update: if isSignedIn() && 
+                            userId == request.auth.uid && 
+                            isValidId(userId) && 
+                            isValidUser(incoming());
+    }
+
+    // 5. Secure Subcollection Route for User's Bonds
+    match /users/{userId}/bonds/{bondId} {
+      allow read, delete: if isSignedIn() && userId == request.auth.uid;
+      
+      allow create, update: if isSignedIn() && 
+                            userId == request.auth.uid && 
+                            isValidId(bondId) && 
+                            isValidBond(incoming()) && 
+                            incoming().id == bondId;
+    }
+  }
+}

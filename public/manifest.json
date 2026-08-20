@@ -1,0 +1,36 @@
+{
+  "name": "Bond Tracker",
+  "short_name": "Bond Tracker",
+  "description": "Track Ugandan treasury bonds, maturity dates, coupon cashflows, and withholding tax estimates.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0E2F44",
+  "theme_color": "#0E2F44",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    }
+  ]
+}

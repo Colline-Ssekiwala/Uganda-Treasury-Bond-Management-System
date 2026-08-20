@@ -1,0 +1,8 @@
+{
+  "name": "Remix BOU Bond Securities Tracker",
+  "description": "Track Ugandan treasury bonds, maturity dates, coupon cashflows, and withholding tax estimates.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

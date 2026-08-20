@@ -1,0 +1,66 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --color-nile-blue: #0E2F44;
+  --color-refined-gold: #E5A93B;
+  --color-card-gray: #F8FAFC;
+}
+
+@keyframes bank-color-cycle {
+  0%, 100% {
+    color: #000000;
+  }
+  33% {
+    color: #FBBF24; /* yellow */
+  }
+  66% {
+    color: #DC2626; /* red */
+  }
+}
+
+.animate-bank-color {
+  animation: bank-color-cycle 6s infinite ease-in-out;
+}
+
+@keyframes name-gold-white-cycle {
+  0%, 100% {
+    color: #E5A93B; /* gold */
+  }
+  50% {
+    color: #FFFFFF; /* white */
+  }
+}
+
+.animate-name-gold-white {
+  animation: name-gold-white-cycle 4s infinite ease-in-out;
+}
+
+@keyframes slow-pulse-dim {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.72;
+  }
+}
+
+.animate-pulse-slow {
+  animation: slow-pulse-dim 4s infinite ease-in-out;
+}
+
+/* Hide HTML5 number input up/down spin buttons */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
