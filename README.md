@@ -1,4 +1,4 @@
-# BOU Bond Securities Tracker
+# Uganda-Treasury-Bond-Management-System
 
 A sophisticated, full-stack portfolio management platform designed specifically for tracking Bank of Uganda (BOU) Government Treasury Bonds. This solution allows retail and institutional investors to monitor bond holdings, estimate biannual coupon distributions, account for local Withholding Tax (WHT) rates, and track approaching maturities through an elegant data dashboard.
 
